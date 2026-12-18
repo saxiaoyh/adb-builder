@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADB Command Builder — Generate adb Commands Online (Install, Logcat, Screenshot)</title>
+<meta name="description" content="Free online ADB command builder. Pick an action, fill in the blanks, copy a ready-to-run adb command: install APK, uninstall, logcat filter, screenshot, push/pull, pm clear, am start and more. No install needed.">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ADB Command Builder — Generate adb Commands Online">
+<meta property="og:description" content="Pick an action, fill in the blanks, copy a ready-to-run adb command. Works in any browser.">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121922; --panel2:#17202b; --line:#25313f;
+    --txt:#e6edf5; --muted:#93a3b6; --accent:#3ddc97; --accent2:#4da3ff;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(1200px 600px at 15% -10%,#16283a 0%,transparent 60%),var(--bg);
+    color:var(--txt);font-family:var(--sans);font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header.top{
+    position:sticky;top:0;z-index:10;
+    background:rgba(11,15,20,.82);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.2px}
+  .logo{width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+    display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:#06231a;font-weight:700}
+  .nav-links{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+  .nav-links a{color:var(--muted);text-decoration:none}
+  .nav-links a:hover{color:var(--txt)}
+  main{padding:38px 0 20px}
+  h1{font-size:clamp(26px,4vw,38px);line-height:1.2;margin:0 0 12px;letter-spacing:-.5px}
+  h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--muted);margin:0 0 10px;max-width:680px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 28px}
+  .badge{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:#0f1620}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  label.fl{display:block;font-size:12.5px;color:var(--muted);margin-bottom:6px;letter-spacing:.3px;text-transform:uppercase}
+  input[type=text],select,textarea{
+    width:100%;background:#0d141c;border:1px solid var(--line);border-radius:9px;
+    color:var(--txt);padding:10px 12px;font-size:14px;font-family:var(--mono);outline:none
+  }
+  input[type=text]:focus,select:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(77,163,255,.15)}
+  select{font-family:var(--sans)}
+  .actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 18px}
+  .act{
+    text-align:left;cursor:pointer;background:var(--panel2);border:1px solid var(--line);
+    border-radius:10px;padding:10px 12px;color:var(--txt);font-size:13.5px;font-family:var(--sans);
+    transition:.15s;display:flex;align-items:center;gap:8px
+  }
+  .act:hover{border-color:#3a4b5e;transform:translateY(-1px)}
+  .act.on{border-color:var(--accent);background:#10241d;box-shadow:0 0 0 1px var(--accent) inset}
+  .act .dot{width:6px;height:6px;border-radius:50%;background:#3a4b5e;flex:0 0 auto}
+  .act.on .dot{background:var(--accent)}
+  .hintline{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .params{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+  .params .full{grid-column:1/-1}
+  .out{margin-top:6px}
+  .out pre{
+    margin:0;background:#070b10;border:1px solid var(--line);border-radius:11px;
+    padding:16px 16px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.75;color:#d7ffea;
+    white-space:pre-wrap;word-break:break-word;min-height:64px
+  }
+  .out-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:10px;flex-wrap:wrap}
+  .out-bar span.k{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .btn{
+    cursor:pointer;border:1px solid transparent;border-radius:9px;padding:9px 16px;font-size:13.5px;
+    font-family:var(--sans);background:var(--accent);color:#06231a;font-weight:600
+  }
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border-color:var(--line);color:var(--muted);font-weight:500}
+  .btn.ghost:hover{color:var(--txt);border-color:#3a4b5e}
+  h2{font-size:20px;margin:44px 0 12px;letter-spacing:-.2px}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:10px}
+  details summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"+";color:var(--accent);margin-right:10px;font-family:var(--mono)}
+  details[open] summary::before{content:"−"}
+  details p{color:var(--muted);font-size:14px;margin:10px 0 0}
+  code.inline{font-family:var(--mono);background:#0d141c;border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-size:13px;color:#cfe9ff}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 44px;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;
+    background:#123024;border:1px solid var(--accent);color:#c9ffe6;padding:9px 16px;border-radius:9px;
+    font-size:13.5px;transition:.2s;pointer-events:none;z-index:50}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (max-width:640px){
+    .params,.field-row{grid-template-columns:1fr}
+    .nav-links{display:none}
+    main{padding-top:26px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><div class="logo">&gt;_</div><span>ADB Command Builder</span></div>
+    <nav class="nav-links">
+      <a href="#builder">Builder</a>
+      <a href="#how">How to use</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Build <em>adb commands</em> in 10 seconds</h1>
+  <p class="lede">Choose an action, fill in the blanks, and copy a ready-to-run <code class="inline">adb</code> command.
+  Runs entirely in your browser — nothing is sent to a server, and no account is required.</p>
+  <div class="badges">
+    <span class="badge">100% offline</span>
+    <span class="badge">No sign-up</span>
+    <span class="badge">Multi-device (−s serial)</span>
+    <span class="badge">Copy to clipboard</span>
+  </div>
+
+  <section id="builder" class="card">
+    <label class="fl">1 · Choose an action</label>
+    <div class="actions" id="actions"></div>
+
+    <div style="margin-bottom:16px">
+      <label class="fl" for="serial">Device serial — optional, needed only when several devices are connected</label>
+      <input type="text" id="serial" placeholder="e.g. emulator-5554" autocomplete="off">
+    </div>
+
+    <label class="fl">2 · Options</label>
+    <p class="hintline" id="hintline"></p>
+    <div class="params" id="params"></div>
+
+    <label class="fl">3 · Your command</label>
+    <div class="out">
+      <div class="out-bar">
+        <span class="k">Generated command</span>
+        <div>
+          <button class="btn ghost" id="clearBtn" type="button">Reset fields</button>
+          <button class="btn" id="copyBtn" type="button">Copy command</button>
+        </div>
+      </div>
+      <pre id="cmd"></pre>
+    </div>
+  </section>
+
+  <h2 id="how">How to use it</h2>
+  <div class="card">
+    <p style="margin:0;color:var(--muted);font-size:14.5px">
+      1. Install platform tools so the <code class="inline">adb</code> binary exists on your machine (Android SDK Platform-Tools).<br>
+      2. Enable <strong>USB debugging</strong> on the phone and confirm the RSA fingerprint prompt.<br>
+      3. Check the device is visible with <code class="inline">adb devices -l</code>.<br>
+      4. Paste the copied command into your terminal (macOS/Linux) or PowerShell (Windows).
+    </p>
+  </div>
+
+  <h2 id="faq">Frequently asked questions</h2>
+
+  <details open>
+    <summary>Why does adb say “more than one device/emulator”?</summary>
+    <p>Several devices or emulators are connected at once, so adb cannot guess which one you mean. Run
+    <code class="inline">adb devices -l</code>, then add <code class="inline">-s &lt;serial&gt;</code> right after
+    <code class="inline">adb</code> — the “Device serial” field in this builder does that for you.</p>
+  </details>
+
+  <details>
+    <summary>How do I filter logcat to a single tag?</summary>
+    <p>Use a tag filter and silence everything else: <code class="inline">adb logcat MyTag:V *:S</code>.
+    <code class="inline">*:S</code> sets the default level to silent, so only lines from that tag appear.
+    Add a <code class="inline">-c</code> pass first to clear the old buffer.</p>
+  </details>
+
+  <details>
+    <summary>What is the difference between pm clear and uninstall?</summary>
+    <p><code class="inline">adb shell pm clear &lt;package&gt;</code> wipes the app's data and cache but keeps the APK installed —
+    useful to reproduce a first-launch bug. <code class="inline">adb uninstall &lt;package&gt;</code> removes the app entirely.</p>
+  </details>
+
+  <details>
+    <summary>Can this tool touch my device or files?</summary>
+    <p>No. It only builds a text string in your browser. You decide whether to run it. Nothing is uploaded,
+    stored or tracked, and the page works with no internet connection once loaded.</p>
+  </details>
+
+  <footer>
+    <div class="wrap">
+      <span>ADB Command Builder · a free, offline utility for Android developers</span>
+      <span>Not affiliated with Google or the Android project.</span>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" id="toast">Command copied</div>
+
+<script>
+/* ============ 数据：动作定义 ============ */
+var STATE = { action: 'install', serial: '', values: {} };
+
+var ACTIONS = [
+  {
+    id: 'install', label: 'Install APK', hint: 'Sideload an APK file from your computer.',
+    params: [
+      { key: 'apk', label: 'APK path', ph: 'app-debug.apk' },
+      { key: 'flag', label: 'Install flag', type: 'select', options: [
+        { v: '', t: 'None — fresh install' },
+        { v: '-r', t: '-r — reinstall, keep data' },
+        { v: '-d', t: '-d — allow downgrade' },
+        { v: '-g', t: '-g — grant all runtime permissions' },
+        { v: '-t', t: '-t — allow test APKs' }
+      ]}
+    ],
+    build: function (v) {
+      return 'adb' + dev() + ' install ' + (v.flag ? v.flag + ' ' : '') + (v.apk || 'app-debug.apk');
+    }
+  },
+  {
+    id: 'uninstall', label: 'Uninstall app', hint: 'Remove a package, optionally keeping its data.',
+    params: [
+      { key: 'pkg', label: 'Package name', ph: 'com.example.app' },
+      { key: 'keep', label: 'Data', type: 'select', options: [
+        { v: '', t: 'Delete data too' },
+        { v: '-k', t: '-k — keep app data' }
+      ]}
+    ],
+    build: function (v) {
+      return 'adb' + dev() + ' uninstall ' + (v.keep ? v.keep + ' ' : '') + (v.pkg || 'com.example.app');
+    }
+  },
+  {
+    id: 'screenshot', label: 'Screenshot', hint: 'Capture the screen on the device and pull it to your computer.',
+    params: [
+      { key: 'remote', label: 'Device path', ph: '/sdcard/screen.png' },
+      { key: 'local', label: 'Save to (local)', ph: './screen.png' }
+    ],
+    build: function (v) {
+      var r = v.remote || '/sdcard/screen.png', l = v.local || './screen.png';
+      return 'adb' + dev() + ' shell screencap -p ' + r + '\n' + 'adb' + dev() + ' pull ' + r + ' ' + l;
+    }
+  },
+  {
+    id: 'logcat', label: 'Logcat filter', hint: 'Read logs for one tag, or everything above a level.',
+    params: [
+      { key: 'tag', label: 'Tag (optional)', ph: 'MyApp' },
+      { key: 'level', label: 'Minimum level', type: 'select', options: [
+        { v: 'V', t: 'V — verbose (everything)' },
+        { v: 'D', t: 'D — debug' },
+        { v: 'I', t: 'I — info' },
+        { v: 'W', t: 'W — warning' },
+        { v: 'E', t: 'E — error' }
+      ]},
+      { key: 'clear', label: 'Clear buffer first', type: 'select', options: [
+        { v: '', t: 'No' },
+        { v: 'yes', t: 'Yes — run logcat -c first' }
+      ]}
+    ],
+    build: function (v) {
+      var lv = v.level || 'V', tag = (v.tag || '').trim(), out = [];
+      if (v.clear === 'yes') out.push('adb' + dev() + ' logcat -c');
+      out.push('adb' + dev() + ' logcat ' + (tag ? tag + ':' + lv + ' *:S' : '*:' + lv));
+      return out.join('\n');
+    }
+  },
+  {
+    id: 'push', label: 'Push file', hint: 'Copy a file from your computer to the device.',
+    params: [
+      { key: 'local', label: 'Local file', ph: './config.json' },
+      { key: 'remote', label: 'Device path', ph: '/sdcard/config.json' }
+    ],
+    build: function (v) {
+      return 'adb' + dev() + ' push ' + (v.local || './config.json') + ' ' + (v.remote || '/sdcard/config.json');
+    }
+  },
+  {
+    id: 'pull', label: 'Pull file', hint: 'Copy a file from the device to your computer.',
+    params: [
+      { key: 'remote', label: 'Device path', ph: '/sdcard/log.txt' },
+      { key: 'local', label: 'Save to (local)', ph: './log.txt' }
+    ],
+    build: function (v) {
+      return 'adb' + dev() + ' pull ' + (v.remote || '/sdcard/log.txt') + ' ' + (v.local || './log.txt');
+    }
+  },
+  {
+    id: 'shell', label: 'Shell command', hint: 'Run any command inside the device shell.',
+    params: [
+      { key: 'cmd', label: 'Command', ph: 'ls -l /sdcard/Download', full: true }
+    ],
+    build: function (v) {
+      return 'adb' + dev() + ' shell ' + (v.cmd || 'ls /sdcard');
+    }
+  },
+  {
+    id: 'clear', label: 'Clear app data', hint: 'pm clear — reset the app to a first-launch state.',
+    params: [ { key: 'pkg', label: 'Package name', ph: 'com.example.app' } ],
+    build: function (v) {
+      return 'adb' + dev() + ' shell pm clear ' + (v.pkg || 'com.example.app');
+    }
+  },
+  {
+    id: 'start', label: 'Start activity', hint: 'Launch an activity explicitly with am start.',
+    params: [
+      { key: 'pkg', label: 'Package name', ph: 'com.example.app' },
+      { key: 'act', label: 'Activity', ph: '.MainActivity' },
+      { key: 'extra', label: 'Extra (optional)', ph: '-e key value', full: true }
+    ],
+    build: function (v) {
+      var comp = (v.pkg || 'com.example.app') + '/' + (v.act || '.MainActivity');
+      return 'adb' + dev() + ' shell am start -n ' + comp + (v.extra ? ' ' + v.extra : '');
+    }
+  },
+  {
+    id: 'force', label: 'Force stop', hint: 'Kill an app process without clearing its data.',
+    params: [ { key: 'pkg', label: 'Package name', ph: 'com.example.app' } ],
+    build: function (v) {
+      return 'adb' + dev() + ' shell am force-stop ' + (v.pkg || 'com.example.app');
+    }
+  },
+  {
+    id: 'packages', label: 'List packages', hint: 'List installed packages, all or filtered.',
+    params: [
+      { key: 'scope', label: 'Scope', type: 'select', options: [
+        { v: '', t: 'All packages' },
+        { v: '-3', t: '-3 — third-party only' },
+        { v: '-s', t: '-s — system only' },
+        { v: '-d', t: '-d — disabled only' }
+      ]}
+    ],
+    build: function (v) {
+      return 'adb' + dev() + ' shell pm list packages' + (v.scope ? ' ' + v.scope : '');
+    }
+  },
+  {
+    id: 'input_text', label: 'Type text', hint: 'Send text input to the focused field (spaces become %s).',
+    params: [ { key: 'text', label: 'Text', ph: 'hello world', full: true } ],
+    build: function (v) {
+      var t = (v.text || 'hello world').replace(/ /g, '%s');
+      return 'adb' + dev() + ' shell input text "' + t + '"';
+    }
+  },
+  {
+    id: 'tap', label: 'Tap / swipe', hint: 'Inject a tap or a swipe gesture by coordinates.',
+    params: [
+      { key: 'x', label: 'X', ph: '540' },
+      { key: 'y', label: 'Y', ph: '1200' }
+    ],
+    build: function (v) {
+      return 'adb' + dev() + ' shell input tap ' + (v.x || '540') + ' ' + (v.y || '1200');
+    }
+  },
+  {
+    id: 'battery', label: 'Battery info', hint: 'Dump battery state, including level and charge counter.',
+    params: [],
+    build: function () { return 'adb' + dev() + ' shell dumpsys battery'; }
+  },
+  {
+    id: 'pkgdump', label: 'App info dump', hint: 'Dump the manifest-level info of one package.',
+    params: [ { key: 'pkg', label: 'Package name', ph: 'com.example.app' } ],
+    build: function (v) {
+      return 'adb' + dev() + ' shell dumpsys package ' + (v.pkg || 'com.example.app');
+    }
+  },
+  {
+    id: 'forward', label: 'Port forward', hint: 'Forward a device TCP port to your computer.',
+    params: [
+      { key: 'lp', label: 'Local port', ph: '8080' },
+      { key: 'rp', label: 'Device port', ph: '8080' }
+    ],
+    build: function (v) {
+      return 'adb' + dev() + ' forward tcp:' + (v.lp || '8080') + ' tcp:' + (v.rp || '8080');
+    }
+  },
+  {
+    id: 'restart', label: 'Restart adb', hint: 'Reconnect the adb server — fixes “device offline”.',
+    params: [],
+    build: function () { return 'adb kill-server && adb start-server && adb devices -l'; }
+  }
+];
+
+/* ============ 工具函数 ============ */
+function dev() {
+  var s = STATE.serial.trim();
+  return s ? ' -s ' + s : '';
+}
+function currentAction() {
+  for (var i = 0; i < ACTIONS.length; i++) {
+    if (ACTIONS[i].id === STATE.action) return ACTIONS[i];
+  }
+  return ACTIONS[0];
+}
+
+/* ============ 渲染 ============ */
+function renderActions() {
+  var box = document.getElementById('actions');
+  var html = '';
+  for (var i = 0; i < ACTIONS.length; i++) {
+    var a = ACTIONS[i];
+    html += '<button type="button" class="act' + (a.id === STATE.action ? ' on' : '') +
+            '" data-id="' + a.id + '"><span class="dot"></span><span>' + a.label + '</span></button>';
+  }
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.act');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].addEventListener('click', function () {
+      STATE.action = this.getAttribute('data-id');
+      renderActions();
+      renderParams();
+      renderOutput();
+    });
+  }
+}
+
+function renderParams() {
+  var a = currentAction();
+  document.getElementById('hintline').textContent = a.hint;
+  var box = document.getElementById('params');
+  var html = '';
+  var i, p, val, opts, o;
+
+  for (i = 0; i < a.params.length; i++) {
+    p = a.params[i];
+    val = STATE.values[p.key] !== undefined ? STATE.values[p.key] : '';
+    html += '<div class="' + (p.full ? 'full' : '') + '">';
+    html += '<label class="fl" for="f_' + p.key + '">' + p.label + '</label>';
+    if (p.type === 'select') {
+      html += '<select id="f_' + p.key + '" data-key="' + p.key + '">';
+      opts = p.options || [];
+      for (var k = 0; k < opts.length; k++) {
+        o = opts[k];
+        html += '<option value="' + o.v + '"' + (o.v === val ? ' selected' : '') + '>' + o.t + '</option>';
+      }
+      html += '</select>';
+    } else {
+      html += '<input type="text" id="f_' + p.key + '" data-key="' + p.key + '" placeholder="' +
+              p.ph + '" value="' + String(val).replace(/"/g, '&quot;') + '">';
+    }
+    html += '</div>';
+  }
+  box.innerHTML = html;
+
+  var inputs = box.querySelectorAll('input,select');
+  for (var n = 0; n < inputs.length; n++) {
+    var evt = inputs[n].tagName === 'SELECT' ? 'change' : 'input';
+    inputs[n].addEventListener(evt, function () {
+      STATE.values[this.getAttribute('data-key')] = this.value;
+      renderOutput();
+    });
+  }
+}
+
+function renderOutput() {
+  var cmd = '';
+  try { cmd = currentAction().build(STATE.values); } catch (e) { cmd = 'adb devices -l'; }
+  document.getElementById('cmd').textContent = cmd;
+  STATE.lastCmd = cmd;
+}
+
+/* ============ 交互 ============ */
+function toast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window.__tid);
+  window.__tid = setTimeout(function () { t.classList.remove('show'); }, 1600);
+}
+
+document.getElementById('copyBtn').addEventListener('click', function () {
+  var cmd = STATE.lastCmd || document.getElementById('cmd').textContent;
+  if (!cmd) return;
+  function done() { toast('Command copied'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cmd).then(done, fallback);
+  } else { fallback(); }
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = cmd;
+    ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { toast('Copy failed — select manually'); }
+    document.body.removeChild(ta);
+  }
+});
+
+document.getElementById('clearBtn').addEventListener('click', function () {
+  STATE.values = {};
+  renderParams();
+  renderOutput();
+});
+
+/* 设备序列号（全局参数） */
+(function () {
+  var f = document.getElementById('serial');
+  if (!f) return;
+  f.addEventListener('input', function () {
+    STATE.serial = this.value;
+    renderOutput();
+  });
+})();
+
+renderActions();
+renderParams();
+renderOutput();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "ADB Command Builder",
+      "url": "https://YOUR-DOMAIN.com/",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any (browser)",
+      "description": "Build and copy adb commands online: install APK, uninstall, logcat filter, screenshot, push, pull, pm clear, am start, port forward.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does adb say more than one device/emulator?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Several devices are connected. Run adb devices -l, then add -s <serial> right after adb to pick one." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I filter logcat to a single tag?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use adb logcat TAG:V *:S. The *:S sets the default level to silent so only that tag appears." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between pm clear and uninstall?",
+          "acceptedAnswer": { "@type": "Answer", "text": "pm clear wipes app data but keeps the APK installed; uninstall removes the app entirely." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+</body>
+</html>
